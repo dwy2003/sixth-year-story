@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#151229">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="接下来开启我们的第六年——一本可以亲手翻开的情侣纪念故事书。">
+  <meta name="referrer" content="no-referrer">
+  <title>接下来开启我们的第六年</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/cover-bg.jpg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb--one"></span>
+    <span class="orb orb--two"></span>
+    <span class="orb orb--three"></span>
+    <span class="sparkle sparkle--one"></span>
+    <span class="sparkle sparkle--two"></span>
+    <span class="sparkle sparkle--three"></span>
+  </div>
+
+  <div id="bookStage" class="book-stage">
+    <main id="storybook" class="storybook" aria-hidden="true">
+      <header class="topbar">
+        <a class="brand" href="#" id="brandHome" aria-label="回到第六年故事首页">
+          <span class="brand__mark" aria-hidden="true">VI</span>
+          <span class="brand__text" aria-hidden="true"></span>
+        </a>
+        <div class="topbar__actions">
+          <span class="topbar__chapter" id="chapterCounter">01 / 05</span>
+          <button class="icon-button" id="soundToggle" type="button" aria-pressed="true" aria-label="关闭提示音">
+            <svg class="icon-button__on" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9v6h4l5 4V5L8 9H4Zm11.5-.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12"/>
+            </svg>
+            <svg class="icon-button__off" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9v6h4l5 4V5L8 9H4Zm12 1 4 4m0-4-4 4"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <nav class="chapter-tabs" aria-label="剧情章节">
+        <button class="chapter-tab is-active" type="button" data-go="1" aria-label="第一幕" aria-current="true"><span>01</span></button>
+        <button class="chapter-tab" type="button" data-go="2" aria-label="第二幕"><span>02</span></button>
+      </nav>
+
+      <div class="chapters" id="chapters">
+        <section class="chapter is-active" data-chapter="1" aria-labelledby="chapter1-title">
+          <div class="chapter__layout">
+            <div class="scene-column">
+              <div class="scene-frame" id="frame1">
+                <div class="scene-stack" aria-live="off">
+                  <img class="scene-layer is-active" data-step="0" src="assets/generated/01-classroom-poke.png" alt="高中教室里，Q版男生坐在左边戳了戳右边女生的脸，两人穿蓝白校服">
+                  <img class="scene-layer" data-step="1" src="assets/generated/02-classroom-cup.png" alt="Q版女生双手捧住男生的脸，两人在课桌前对视">
+                  <img class="scene-layer" data-step="2" src="assets/generated/03-classroom-gaze.png" alt="Q版男生和女生在教室暖光里温柔对视">
+                </div>
+                <div class="scene-shade" aria-hidden="true"></div>
+                <span class="scene-badge">剧情一 · 心动课间</span>
+                <p class="beat-caption" id="caption1" aria-live="polite">课间，他悄悄戳了戳她的脸</p>
+                <div class="scene-progress" aria-hidden="true"><span id="progress1"></span></div>
+              </div>
+            </div>
+            <div class="chapter-info">
+              <p class="chapter-info__eyebrow">CHAPTER ONE</p>
+              <h1 id="chapter1-title">蓝白校服里的心动</h1>
+              <p class="chapter-info__lead">午后的光落在高中教室的课桌上。男生坐在左边，女生坐在右边，一个轻轻的恶作剧让两个人的目光撞在一起。</p>
+              <div class="story-beats">
+                <span>轻轻一戳</span><span>双手捧脸</span><span>目光相遇</span>
+              </div>
+              <button class="soft-button" type="button" data-replay="1">重播这一幕</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="chapter" data-chapter="2" aria-labelledby="chapter2-title" hidden>
+          <div class="chapter__layout">
+            <div class="scene-column">
+              <div class="scene-frame" id="frame2">
+                <div class="scene-stack">
+                  <img class="scene-layer is-active" data-step="0" src="assets/generated/04-mask-curious.png" alt="Q版女生敷着面膜站在镜子前，男生好奇地靠近">
+                  <img class="scene-layer" data-step="1" src="assets/generated/05a-mask-handover.png" alt="Q版女生拿起另一张面膜准备给男生敷上">
+                  <img class="scene-layer" data-step="2" src="assets/generated/06-mask-mirror.png" alt="从两个人身后看向浴室镜子，镜中两人都敷着面膜">
+                </div>
+                <div class="scene-shade" aria-hidden="true"></div>
+                <span class="scene-badge">剧情二 · 一起变美</span>
+                <p class="beat-caption" id="caption2" aria-live="polite">她在镜子前认真地敷着面膜</p>
+                <div class="scene-progress" aria-hidden="true"><span id="progress2"></span></div>
+              </div>
+            </div>
+            <div class="chapter-info">
+              <p class="chapter-info__eyebrow">CHAPTER TWO</p>
+              <h2 id="chapter2-title">镜子里的两张面膜</h2>
+              <p class="chapter-info__lead">他好奇地凑近看，她回头看了他一眼，转身掏出一张新面膜。最后，镜头来到两个人身后。</p>
+              <div class="story-beats">
+                <span>好奇靠近</span><span>分享面膜</span><span>镜中同框</span>
+              </div>
+              <button class="soft-button" type="button" data-replay="2">重播这一幕</button>
+            </div>
+          </div>
+        </section>
+
+
+
+      </div>
+
+      <footer class="chapter-nav" aria-label="切换剧情">
+        <button class="chapter-nav__button" id="prevChapter" type="button" aria-label="上一幕"><span aria-hidden="true">←</span></button>
+        <div class="chapter-dots" id="chapterDots" aria-hidden="true">
+          <span class="is-active"></span><span></span>
+        </div>
+        <button class="chapter-nav__button" id="nextChapter" type="button" aria-label="下一幕"><span aria-hidden="true">→</span></button>
+      </footer>
+    </main>
+
+    <section id="cover" class="cover" aria-label="故事封面">
+      <div class="cover__background" aria-hidden="true"></div>
+      <div class="cover__veil" aria-hidden="true"></div>
+      <div class="cover__frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="cover__content">
+        <p class="cover__kicker" aria-hidden="true">TO BE CONTINUED · 06</p>
+        <h1 class="cover__sentence" id="coverSentence" aria-label="接下来开启我们的第六年">
+          <span style="--i:0">接</span><span style="--i:1">下</span><span style="--i:2">来</span><span style="--i:3">开</span><span style="--i:4">启</span><span style="--i:5">我</span><span style="--i:6">们</span><span style="--i:7">的</span><span style="--i:8">第</span><span style="--i:9">六</span><span style="--i:10">年</span>
+        </h1>
+        <div class="cover__action" id="coverAction">
+          <span class="cover__click">点击</span>
+          <button class="book-button" id="openBook" type="button" aria-label="翻开书页，进入第二页">
+            <span class="book-button__spine" aria-hidden="true"></span>
+            <span class="book-button__pages" aria-hidden="true"></span>
+            <span class="book-button__cover" aria-hidden="true"><i>VI</i></span>
+          </button>
+        </div>
+      </div>
+      <p class="cover__footnote" aria-hidden="true">一页心动 · 翻给我们的第六年</p>
+      <div class="cover__edge" aria-hidden="true"></div>
+    </section>
+
+    <div class="black-curtain" id="blackCurtain" aria-hidden="true"></div>
+  </div>
+
+  <noscript><p class="noscript">请启用 JavaScript 后再翻开这一页。</p></noscript>
+  <script src="app.js"></script>
+</body>
+</html>
