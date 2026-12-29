@@ -50,27 +50,18 @@
       progress: document.getElementById("progress2")
     },
     3: {
-      duration: 9.4,
-      cuts: [0, 2.35, 4.7, 7.05],
-      captions: ["街角小摊 · 一份热气腾腾的炒面", "红汤翻滚 · 把喜欢都涮进火锅里", "烛光西餐 · 今天也认真浪漫一次", "家常炒菜 · 最踏实的烟火气"],
+      duration: 9.3,
+      cuts: [0, 3.1, 6.2],
+      captions: ["", "", ""],
       frame: document.getElementById("frame3"),
       layers: Array.from(document.querySelectorAll("#frame3 .scene-layer")),
       caption: document.getElementById("caption3"),
       progress: document.getElementById("progress3")
-    },
-    4: {
-      duration: 9.3,
-      cuts: [0, 3.1, 6.2],
-      captions: ["海边 · 十指相扣，慢慢走", "成都 · 竹林里遇见圆滚滚的大熊猫", "西安 · 在钟楼下定格一张两个人的照片"],
-      frame: document.getElementById("frame4"),
-      layers: Array.from(document.querySelectorAll("#frame4 .scene-layer")),
-      caption: document.getElementById("caption4"),
-      progress: document.getElementById("progress4")
     }
   };
 
   let captionTimer = 0;
-  const maxPreviewChapter = 2;
+  const maxPreviewChapter = 3;
 
   class SequenceStage {
     constructor(id, config) {
@@ -336,11 +327,11 @@
     walkControls.classList.add("is-hidden");
     walkHint.textContent = "走向婚礼教堂";
     setFinalProgress(0.42);
-    later(enterChurch, 500);
+    later(enterFinal, 700);
   }
 
   function moveGroom(direction) {
-    if (state.activeChapter !== 5 || finalState.mode !== "walk" || finalState.busy || state.switching) return;
+    if (state.activeChapter !== 3 || finalState.mode !== "walk" || finalState.busy || state.switching) return;
     const dir = direction < 0 ? -1 : 1;
     finalState.direction = dir;
     finalState.x += dir * 11;
@@ -460,7 +451,7 @@
   function applyChapter(chapter, options) {
     const previous = state.activeChapter;
     if (previous && stages[previous]) stages[previous].stop();
-    if (previous === 5) clearFinalTimers();
+    if (previous === 3) clearFinalTimers();
 
     chapterElements.forEach((element) => {
       const active = Number(element.dataset.chapter) === chapter;
@@ -469,7 +460,7 @@
     });
     state.activeChapter = chapter;
     updateChapterChrome(chapter);
-    if (chapter === 5) resetChapterFive();
+    if (chapter === 3) resetChapterFive();
     else stages[chapter].start();
     storybook.scrollTo({ top: 0, behavior: reducedMotion.matches ? "auto" : "smooth" });
     if (options && options.focusTab) {
@@ -502,7 +493,7 @@
   function replayChapter(chapter) {
     const id = Number(chapter);
     if (state.activeChapter !== id) return;
-    if (id === 5) resetChapterFive();
+    if (id === 3) resetChapterFive();
     else stages[id].replay();
     playTone("tick");
   }
@@ -540,7 +531,7 @@
     if (state.soundOn) playTone("tick");
   });
   document.addEventListener("keydown", (event) => {
-    if (!state.opened || state.switching || state.activeChapter !== 5) return;
+    if (!state.opened || state.switching || state.activeChapter !== 3) return;
     if (event.key === "ArrowLeft") {
       event.preventDefault();
       moveGroom(-1);
@@ -550,7 +541,7 @@
     }
   });
   document.addEventListener("visibilitychange", () => {
-    if (state.activeChapter && state.activeChapter < 5) {
+    if (state.activeChapter && stages[state.activeChapter]) {
       if (document.hidden) stages[state.activeChapter].stop();
       else if (state.opened) stages[state.activeChapter].start();
     }
@@ -570,7 +561,7 @@
         opened: state.opened,
         activeChapter: state.activeChapter,
         soundOn: state.soundOn,
-        chapter5: state.activeChapter === 5 ? {
+        chapter5: state.activeChapter === 3 ? {
           mode: finalState.mode,
           x: finalState.x,
           direction: finalState.direction,

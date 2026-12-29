@@ -9,6 +9,7 @@
   <meta name="referrer" content="no-referrer">
   <title>接下来开启我们的第六年</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
   <link rel="preload" as="image" href="assets/cover-bg-desktop.webp" type="image/webp" media="(min-width: 821px)">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -45,6 +46,7 @@
       <nav class="chapter-tabs" aria-label="剧情章节">
         <button class="chapter-tab is-active" type="button" data-go="1" aria-label="第一幕" aria-current="true"><span>01</span></button>
         <button class="chapter-tab" type="button" data-go="2" aria-label="第二幕"><span>02</span></button>
+        <button class="chapter-tab" type="button" data-go="3" aria-label="第三幕"><span>04</span></button>
       </nav>
 
       <div class="chapters" id="chapters">
@@ -104,13 +106,56 @@
 
 
 
+        <section class="chapter chapter--final" data-chapter="3" aria-labelledby="chapter4-title" hidden>
+          <div class="chapter__layout">
+            <div class="scene-column">
+              <div class="scene-frame scene-frame--interactive" id="frame5">
+                <div class="final-visual" id="finalVisual" data-mode="walk">
+                  <div class="walk-scene" id="walkScene" aria-hidden="true">
+                    <span class="walk-scene__sun"></span>
+                    <span class="walk-scene__hill walk-scene__hill--a"></span>
+                    <span class="walk-scene__hill walk-scene__hill--b"></span>
+                    <span class="walk-scene__road"></span>
+                    <span class="walk-scene__lamp walk-scene__lamp--a"></span>
+                    <span class="walk-scene__lamp walk-scene__lamp--b"></span>
+                    <span class="walk-scene__petal walk-scene__petal--a"></span>
+                    <span class="walk-scene__petal walk-scene__petal--b"></span>
+                  </div>
+                  <img loading="lazy" fetchpriority="low" class="groom-sprite" id="groomSprite" src="assets/generated/14-wedding-groom-cutout.webp" alt="Q版男生穿西装、双手拿着手捧花">
+                  <img loading="lazy" fetchpriority="low" class="final-scene" id="finalScene" src="assets/generated/16-wedding-kneel.webp" alt="Q版男生在婚礼教堂单膝跪地，一手拿捧花一手拿钻戒，女生感动地看着他">
+                </div>
+                <div class="scene-shade" aria-hidden="true"></div>
+                <span class="scene-badge">剧情五 · 走向你</span>
+                <p class="story-message story-message--note" id="loveNote" aria-live="polite" hidden>爱你不会回头</p>
+                <p class="story-message story-message--final" id="finalLove" aria-live="polite" hidden>我爱你</p>
+                <div class="walk-controls" id="walkControls" aria-label="控制男生行走方向">
+                  <button class="walk-button" id="walkLeft" type="button" aria-label="让男生往左走">
+                    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M19 5 8 16l11 11V5Z"/></svg><span class="sr-only">往左走</span>
+                  </button>
+                  <span class="walk-controls__hint" id="walkHint">左右箭头控制方向</span>
+                  <button class="walk-button" id="walkRight" type="button" aria-label="让男生往右走">
+                    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m13 5 11 11-11 11V5Z"/></svg><span class="sr-only">往右走</span>
+                  </button>
+                </div>
+                <div class="scene-progress" aria-hidden="true"><span id="progress5"></span></div>
+              </div>
+            </div>
+            <div class="chapter-info">
+              <p class="chapter-info__eyebrow">CHAPTER FIVE</p>
+              <h2 id="chapter4-title">这一次，换我走向你</h2>
+              <p class="chapter-info__lead">用左右按钮陪他走。往左走出画面会看见一句话，跳向远处后他依然向右走向婚礼；直接往右，也会来到她面前。</p>
+              <div class="story-beats">
+                <span>选择方向</span><span>教堂相见</span><span>单膝跪地</span>
+              </div>
+              <button class="soft-button" type="button" data-replay="5">重新走一遍</button>
+            </div>
+          </div>
+        </section>
       </div>
 
       <footer class="chapter-nav" aria-label="切换剧情">
         <button class="chapter-nav__button" id="prevChapter" type="button" aria-label="上一幕"><span aria-hidden="true">←</span></button>
-        <div class="chapter-dots" id="chapterDots" aria-hidden="true">
-          <span class="is-active"></span><span></span>
-        </div>
+        <div class="chapter-dots" id="chapterDots" aria-hidden="true"><span class="is-active"></span><span></span><span></span></div>
         <button class="chapter-nav__button" id="nextChapter" type="button" aria-label="下一幕"><span aria-hidden="true">→</span></button>
       </footer>
     </main>

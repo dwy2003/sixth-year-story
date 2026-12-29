@@ -482,6 +482,9 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--cyan); outline-
   transition: opacity .25s ease, transform .25s ease;
 }
 .walk-controls.is-hidden { pointer-events: none; opacity: 0; transform: translateY(14px); }
+#walkLeft { display: none !important; }
+#walkRight { grid-column: 1 / -1; justify-self: end; width: 130px; }
+.walk-controls { grid-template-columns: 1fr; }
 .walk-button {
   display: grid;
   gap: 4px;
