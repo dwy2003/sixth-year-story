@@ -2,6 +2,7 @@
   "use strict";
 
   const cover = document.getElementById("cover");
+  const coverBackgroundImage = document.getElementById("coverBackgroundImage");
   const storybook = document.getElementById("storybook");
   const openBookButton = document.getElementById("openBook");
   const blackCurtain = document.getElementById("blackCurtain");
@@ -357,6 +358,36 @@
     }, reducedMotion.matches ? 260 : 3150);
   }
 
+  function prepareCover() {
+    let completed = false;
+    function finish() {
+      if (completed) return;
+      completed = true;
+      cover.classList.add("is-ready");
+      revealCoverAction();
+    }
+    function decodeAndFinish() {
+      if (coverBackgroundImage && coverBackgroundImage.decode) {
+        coverBackgroundImage.decode().then(finish).catch(function () {
+          if (coverBackgroundImage.complete && coverBackgroundImage.naturalWidth > 0) finish();
+        });
+      } else {
+        finish();
+      }
+    }
+    if (!coverBackgroundImage) {
+      finish();
+      return;
+    }
+    if (coverBackgroundImage.complete && coverBackgroundImage.naturalWidth > 0) {
+      decodeAndFinish();
+    } else {
+      coverBackgroundImage.addEventListener("load", decodeAndFinish, { once: true });
+      coverBackgroundImage.addEventListener("error", finish, { once: true });
+    }
+    window.setTimeout(finish, 15000);
+  }
+
   function openBook() {
     if (state.opened || state.opening || openBookButton.disabled) return;
     state.opening = true;
@@ -484,7 +515,7 @@
     }
   });
 
-  revealCoverAction();
+  prepareCover();
 
   window.SixthYearApp = {
     open: openBook,

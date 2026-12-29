@@ -9,7 +9,8 @@
   <meta name="referrer" content="no-referrer">
   <title>接下来开启我们的第六年</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="assets/cover-bg.jpg">
+  <link rel="preload" as="image" href="assets/cover-bg-mobile.webp" type="image/webp" media="(max-width: 820px)">
+  <link rel="preload" as="image" href="assets/cover-bg-desktop.webp" type="image/webp" media="(min-width: 821px)">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -53,9 +54,9 @@
             <div class="scene-column">
               <div class="scene-frame" id="frame1">
                 <div class="scene-stack" aria-live="off">
-                  <img class="scene-layer is-active" data-step="0" src="assets/generated/01-classroom-poke.png" alt="高中教室里，Q版男生坐在左边戳了戳右边女生的脸，两人穿蓝白校服">
-                  <img class="scene-layer" data-step="1" src="assets/generated/02-classroom-cup.png" alt="Q版女生双手捧住男生的脸，两人在课桌前对视">
-                  <img class="scene-layer" data-step="2" src="assets/generated/03-classroom-gaze.png" alt="Q版男生和女生在教室暖光里温柔对视">
+                  <img loading="lazy" fetchpriority="low" class="scene-layer is-active" data-step="0" src="assets/generated/01-classroom-poke.png" alt="高中教室里，Q版男生坐在左边戳了戳右边女生的脸，两人穿蓝白校服">
+                  <img loading="lazy" fetchpriority="low" class="scene-layer" data-step="1" src="assets/generated/02-classroom-cup.png" alt="Q版女生双手捧住男生的脸，两人在课桌前对视">
+                  <img loading="lazy" fetchpriority="low" class="scene-layer" data-step="2" src="assets/generated/03-classroom-gaze.png" alt="Q版男生和女生在教室暖光里温柔对视">
                 </div>
                 <div class="scene-shade" aria-hidden="true"></div>
                 <span class="scene-badge">剧情一 · 心动课间</span>
@@ -80,9 +81,9 @@
             <div class="scene-column">
               <div class="scene-frame" id="frame2">
                 <div class="scene-stack">
-                  <img class="scene-layer is-active" data-step="0" src="assets/generated/04-mask-curious.png" alt="Q版女生敷着面膜站在镜子前，男生好奇地靠近">
-                  <img class="scene-layer" data-step="1" src="assets/generated/05a-mask-handover.png" alt="Q版女生拿起另一张面膜准备给男生敷上">
-                  <img class="scene-layer" data-step="2" src="assets/generated/06-mask-mirror.png" alt="从两个人身后看向浴室镜子，镜中两人都敷着面膜">
+                  <img loading="lazy" fetchpriority="low" class="scene-layer is-active" data-step="0" src="assets/generated/04-mask-curious.png" alt="Q版女生敷着面膜站在镜子前，男生好奇地靠近">
+                  <img loading="lazy" fetchpriority="low" class="scene-layer" data-step="1" src="assets/generated/05a-mask-handover.png" alt="Q版女生拿起另一张面膜准备给男生敷上">
+                  <img loading="lazy" fetchpriority="low" class="scene-layer" data-step="2" src="assets/generated/06-mask-mirror.png" alt="从两个人身后看向浴室镜子，镜中两人都敷着面膜">
                 </div>
                 <div class="scene-shade" aria-hidden="true"></div>
                 <span class="scene-badge">剧情二 · 一起变美</span>
@@ -116,7 +117,11 @@
     </main>
 
     <section id="cover" class="cover" aria-label="故事封面">
-      <div class="cover__background" aria-hidden="true"></div>
+      <picture class="cover__background" aria-hidden="true">
+        <source media="(max-width: 820px)" srcset="assets/cover-bg-mobile.webp" type="image/webp">
+        <source srcset="assets/cover-bg-desktop.webp" type="image/webp">
+        <img id="coverBackgroundImage" src="assets/cover-bg.jpg" alt="" loading="eager" fetchpriority="high" decoding="async">
+      </picture>
       <div class="cover__veil" aria-hidden="true"></div>
       <div class="cover__frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <div class="cover__content">
