@@ -23,6 +23,12 @@
     activeChapter: 0,
     soundOn: true
   };
+  const preloadState = {
+    coverActionDue: false,
+    chapterOneReady: false,
+    started: false,
+    enabled: false
+  };
 
   const sequenceConfigs = {
     1: {
@@ -352,9 +358,47 @@
     }
   }
 
+  function loadSceneImage(url, priority) {
+    return new Promise(function (resolve) {
+      const image = new Image();
+      image.decoding = "async";
+      if ("fetchPriority" in image) image.fetchPriority = priority;
+      image.onload = resolve;
+      image.onerror = resolve;
+      image.src = url;
+    });
+  }
+
+  function maybeEnableOpenBook() {
+    if (preloadState.enabled || !preloadState.coverActionDue || !preloadState.chapterOneReady) return;
+    preloadState.enabled = true;
+    openBookButton.disabled = false;
+  }
+
+  function preloadScenes() {
+    if (preloadState.started) return;
+    preloadState.started = true;
+    const first = Array.from(document.querySelectorAll('[data-chapter="1"] .scene-layer')).map(function (image) {
+      return image.currentSrc || image.src;
+    });
+    const rest = Array.from(document.querySelectorAll('.chapter:not([data-chapter="1"]) .scene-layer')).map(function (image) {
+      return image.currentSrc || image.src;
+    });
+    Promise.all(first.map(function (url) { return loadSceneImage(url, "high"); })).then(function () {
+      preloadState.chapterOneReady = true;
+      maybeEnableOpenBook();
+      rest.forEach(function (url) { loadSceneImage(url, "low"); });
+    });
+    window.setTimeout(function () {
+      preloadState.chapterOneReady = true;
+      maybeEnableOpenBook();
+    }, 6000);
+  }
+
   function revealCoverAction() {
-    window.setTimeout(() => {
-      openBookButton.disabled = false;
+    window.setTimeout(function () {
+      preloadState.coverActionDue = true;
+      maybeEnableOpenBook();
     }, reducedMotion.matches ? 260 : 3150);
   }
 
@@ -364,28 +408,25 @@
       if (completed) return;
       completed = true;
       cover.classList.add("is-ready");
+      preloadScenes();
       revealCoverAction();
     }
-    function decodeAndFinish() {
-      if (coverBackgroundImage && coverBackgroundImage.decode) {
-        coverBackgroundImage.decode().then(finish).catch(function () {
-          if (coverBackgroundImage.complete && coverBackgroundImage.naturalWidth > 0) finish();
-        });
-      } else {
-        finish();
-      }
+    function finishAfterPaint() {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(finish);
+      });
     }
     if (!coverBackgroundImage) {
       finish();
       return;
     }
     if (coverBackgroundImage.complete && coverBackgroundImage.naturalWidth > 0) {
-      decodeAndFinish();
+      finishAfterPaint();
     } else {
-      coverBackgroundImage.addEventListener("load", decodeAndFinish, { once: true });
+      coverBackgroundImage.addEventListener("load", finishAfterPaint, { once: true });
       coverBackgroundImage.addEventListener("error", finish, { once: true });
     }
-    window.setTimeout(finish, 15000);
+    window.setTimeout(finish, 5000);
   }
 
   function openBook() {
